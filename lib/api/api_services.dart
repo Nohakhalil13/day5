@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 
-import 'package:dio/dio.dart';
 
 class ApiService {
   final Dio _dio = Dio(
@@ -10,18 +9,15 @@ class ApiService {
     ),
   );
 
-  Future<Response> login({
-    required String email,
-    required String password,
-  }) async {
-    return await _dio.post(
-      'login',
-      data: {
-        'username': email,
-        'password': password,
-      },
-    );
-  }
+  Future<Response> login({required String email, required String password}) async {
+  return await _dio.post(
+    'login',
+    data: {
+      'username': email, // خليها username حتى لو المتغير اسمه email
+      'password': password,
+    },
+  );
+}
 
   Future<Response> register({
     required String name,
@@ -37,7 +33,17 @@ class ApiService {
       },
     );
   }
-  Future<Response> getProducts() async {
-  return await _dio.get('https://dummyjson.com/products');
-}
+ 
+Future<Response> getProducts() async {
+    return await _dio.get('https://dummyjson.com/products');
+  }
+
+  Future<Response> getCategories() async {
+    return await _dio.get('https://dummyjson.com/products/categories');
+  }
+
+  Future<Response> getProductsByCategory(String categoryName) async {
+    return await _dio.get('https://dummyjson.com/products/category/$categoryName');
+  }
+
 }
